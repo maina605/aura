@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Customer Login | AuraCommerce Luxury Goods</title>
+  <meta name="description" content="Access your AuraCommerce private customer portal. Seamless luxury experience with state-of-the-art authentication.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M5 8h7l7 34h31l7-22H17' fill='none' stroke='%231e88ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='52' r='4' fill='%231e88ff'/%3E%3Ccircle cx='49' cy='52' r='4' fill='%231e88ff'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Circle Electric Login Stylesheet -->
+  <link rel="stylesheet" href="css/circle-electric-auth.css?v=20261201_11">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; height: 100%; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: env(safe-area-inset-top, 16px) 12px env(safe-area-inset-bottom, 16px);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .brand-link {
+      color: #fff;
+    }
+
+    .brand-link i {
+      color: #1e88ff;
+      filter: none;
+    }
+
+    .return-link {
+      color: #d1d5db;
+      background: #111;
+      border-color: #333;
+    }
+
+    .return-link:hover {
+      color: #111827;
+      border-color: #9ca3af;
+      box-shadow: none;
+    }
+
+    .toast {
+      color: #fff;
+    }
+
+    /* Top Brand & Return Link */
+    .brand-top-nav {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1.1rem;
+    }
+
+    .brand-link i {
+      color: #1e88ff;
+      filter: drop-shadow(0 0 8px #1e88ff);
+    }
+
+    .return-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ce-mut);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .return-link:hover {
+      color: var(--ce-c1);
+      border-color: var(--ce-c1);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 40px);
+      opacity: 0;
+      background: #06203f;
+      border: 1px solid var(--ce-c1);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      max-width: 90vw;
+      text-align: center;
+      z-index: 999;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 240, 255, 0.3);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Brand Header -->
+  <nav class="brand-top-nav">
+    <a href="index.html" class="brand-link" title="AuraCommerce Luxury Storefront">
+      <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+      <span>AURA COMMERCE</span>
+    </a>
+    <a href="index.html" class="return-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Back to Store</span>
+    </a>
+  </nav>
+
+  <!-- Circle Electric Login Container -->
+  <div class="wrap" id="wrap">
+    <div class="ring"></div>
+    <div class="disc"></div>
+    <div class="scene">
+      <div class="flip" id="flip">
+
+        <!-- FACE 1: SIGN IN (LOGIN) -->
+        <section class="face f-login">
+          <h2>Login</h2>
+          <form id="fLogin" novalidate>
+            <input type="email" id="lEmail" placeholder="Email" autocomplete="email" required>
+            <div class="password-input-wrap">
+              <input type="password" id="lPass" placeholder="Password" autocomplete="current-password" required>
+              <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="lPass" title="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="remember-me-container">
+              <label class="remember-me-label" for="loginRememberMe">
+                <input type="checkbox" id="loginRememberMe" class="remember-checkbox" required>
+                <span class="custom-checkbox-box" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                <span class="remember-label-text">Remember me (required to sign in)</span>
+              </label>
+            </div>
+            <div class="hint" id="lHint"></div>
+            <button type="submit" class="go" id="lSubmitBtn">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span>Sign In</span>
+            </button>
+          </form>
+
+          <div class="links">
+            <a data-go="rst">Forgot password?</a>
+            <a data-go="reg">Create account</a>
+          </div>
+
+        </section>
+
+        <!-- FACE 2: CREATE ACCOUNT (REGISTER) -->
+        <section class="face f-reg">
+          <h2>Create Account</h2>
+          <p class="auth-subtitle">Join us today and get started</p>
+          <form id="fReg" novalidate>
+            <div class="auth-field">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
+              <input type="text" id="rName" placeholder="Full Name" autocomplete="name" required>
+            </div>
+            <div class="auth-field">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <input type="email" id="rEmail" placeholder="Email Address" autocomplete="email" required>
+            </div>
+            <div class="auth-field">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <input type="tel" id="rPhone" placeholder="Phone Number" autocomplete="tel" required>
+            </div>
+            <div class="password-input-wrap">
+              <i class="fa-solid fa-lock auth-password-icon" aria-hidden="true"></i>
+              <input type="password" id="rPass" placeholder="Password" autocomplete="new-password" required>
+              <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rPass" title="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="meter"><i id="mBar"></i></div>
+            <div class="password-input-wrap">
+              <i class="fa-solid fa-lock auth-password-icon" aria-hidden="true"></i>
+              <input type="password" id="rConf" placeholder="Confirm Password" autocomplete="new-password" required>
+              <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rConf" title="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="hint" id="rHint">Use 8+ chars, upper &amp; lower case, number, symbol</div>
+            <button type="submit" class="go" id="rSubmitBtn">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Sign Up</span>
+            </button>
+          </form>
+          <div class="auth-divider"><span>Or</span></div>
+          <div id="googleSignupButton" class="google-signin-slot"></div>
+          <p id="googleSignupStatus" class="google-signin-status" aria-live="polite"></p>
+          <div class="links">
+            <a class="auth-switch-link" data-go="login">Already have an account? <strong>Log in</strong></a>
+          </div>
+        </section>
+
+        <!-- FACE 3: RESET PASSWORD -->
+        <section class="face f-rst">
+          <h2>Reset Password</h2>
+          <p class="sub">Enter your email and we’ll send a recovery link.</p>
+          <form id="fRst" novalidate>
+            <input type="email" id="pEmail" placeholder="Email address" autocomplete="email" required>
+            <div class="hint" id="pHint"></div>
+            <button type="submit" class="go" id="pSubmitBtn">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Recovery Link</span>
+            </button>
+          </form>
+
+          <!-- Recovery Code & Set New Password Box -->
+          <div id="rstCodeSection" class="circle-code-reveal-box">
+            <input type="text" id="rstCodeInput" placeholder="6-digit recovery code" maxlength="6" style="text-align: center; letter-spacing: 3px;">
+            <div class="password-input-wrap">
+              <input type="password" id="rstNewPassInput" placeholder="New strong password">
+              <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rstNewPassInput" title="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="go" id="rstUpdateBtn" onclick="handleResetCodeSubmit()">
+              <i class="fa-solid fa-key me-1"></i> Update Password in Database
+            </button>
+          </div>
+
+          <div class="links">
+            <a data-go="login">Back to login</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Application Logic & Shared Storage -->
+  <script src="js/data.js?v=20261030_02"></script>
+  <script src="js/storage.js?v=20261201_06"></script>
+  <script src="js/google-auth.js?v=20261201_02"></script>
+  <script src="js/password-toggle.js?v=20261031_01"></script>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const flip = $('flip');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    window.addEventListener("aura:google_auth_success", event => {
+      const user = event.detail && event.detail.user;
+      if (!user) return;
+      say($('rHint'), "Google account signed in successfully.", "ok");
+      toast(`Welcome, ${user.name.split(" ")[0]}! Redirecting to the store...`);
+      setTimeout(() => { window.location.href = "index.html"; }, 1000);
+    });
+    window.addEventListener("aura:google_auth_error", event => {
+      const message = event.detail && event.detail.message;
+      say($('rHint'), message || "Google sign-in could not be completed. Please try again.", "err");
+    });
+    GoogleAuth.init();
+
+    // Flip switching
+    function go(v) {
+      flip.className = 'flip' + (v === 'reg' ? ' reg' : v === 'rst' ? ' rst' : '');
+    }
+    document.querySelectorAll('[data-go]').forEach(a => a.onclick = () => go(a.dataset.go));
+
+    function toast(t) {
+      const e = $('toast');
+      e.textContent = t;
+      e.classList.add('show');
+      setTimeout(() => e.classList.remove('show'), 3200);
+    }
+
+    function say(el, msg, cls) {
+      el.textContent = msg;
+      el.className = 'hint ' + (cls || '');
+    }
+
+    function strength(p) {
+      let s = 0;
+      if (p.length >= 8) s++;
+      if (p.length >= 12) s++;
+      if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+      if (/\d/.test(p)) s++;
+      if (/[^A-Za-z0-9]/.test(p)) s++;
+      return p ? Math.min(s, 5) : 0;
+    }
+
+    // Real-time password strength meter
+    $('rPass').addEventListener('input', e => {
+      const s = strength(e.target.value), bar = $('mBar');
+      const lvl = !e.target.value ? null : s <= 2 ? ['Weak', 33, 'var(--ce-bad)', 'err'] : s <= 3 ? ['Medium', 66, 'var(--ce-mid)', ''] : ['Strong', 100, 'var(--ce-good)', 'ok'];
+      bar.style.width = lvl ? lvl[1] + '%' : '0';
+      if (lvl) {
+        bar.style.background = lvl[2];
+        say($('rHint'), 'Password strength: ' + lvl[0], lvl[3]);
+      } else {
+        say($('rHint'), 'Use 8+ chars, upper & lower case, number, symbol');
+      }
+    });
+
+    // Registration submission
+    $('fReg').onsubmit = async e => {
+      e.preventDefault();
+      const n = $('rName').value.trim();
+      const m = $('rEmail').value.trim().toLowerCase();
+      const phone = $('rPhone').value.trim();
+      const p = $('rPass').value;
+      const c = $('rConf').value;
+      const h = $('rHint');
+      const btn = $('rSubmitBtn');
+
+      const nameParts = n.split(/\s+/).filter(Boolean);
+      if (nameParts.length < 2) {
+        return say(h, 'Please enter your full name (first & last)', 'err');
+      }
+      if (!emailRe.test(m)) {
+        return say(h, 'Enter a valid email address', 'err');
+      }
+      if (!phone) {
+        return say(h, 'Enter your phone number', 'err');
+      }
+      if (strength(p) <= 2) {
+        return say(h, 'Password is too weak (min 8 chars, mix chars)', 'err');
+      }
+      if (p !== c) {
+        return say(h, 'Passwords do not match', 'err');
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating...`;
+        
+        const result = await Storage.registerUser({
+          name: n,
+          email: m,
+          phone,
+          password: p,
+          role: 'customer'
+        });
+
+        if (!result.success) {
+          say(h, result.message || 'Registration failed', 'err');
+          return;
+        }
+
+        e.target.reset();
+        $('mBar').style.width = '0';
+        say(h, 'Account created successfully!', 'ok');
+        toast(`Welcome, ${n.split(' ')[0]}! Redirecting to store...`);
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1200);
+      } catch (err) {
+        say(h, 'Registration error. Please retry.', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-user-plus"></i> <span>Sign Up</span>`;
+      }
+    };
+
+    // Login submission
+    $('fLogin').onsubmit = async e => {
+      e.preventDefault();
+      const m = $('lEmail').value.trim().toLowerCase();
+      const p = $('lPass').value;
+      const rememberMe = $('loginRememberMe').checked;
+      const h = $('lHint');
+      const btn = $('lSubmitBtn');
+
+      if (!emailRe.test(m)) {
+        return say(h, 'Enter a valid email address', 'err');
+      }
+      if (!p) {
+        return say(h, 'Enter your password', 'err');
+      }
+      if (!rememberMe) {
+        return say(h, 'Please tick Remember me before signing in', 'err');
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Verifying...`;
+
+        const result = await Storage.loginUser(m, p);
+        if (!result.success) {
+          say(h, result.message || 'Incorrect email or password', 'err');
+          return;
+        }
+
+        if (rememberMe) {
+          localStorage.setItem("aura_remember_me_email", m);
+        } else {
+          localStorage.removeItem("aura_remember_me_email");
+        }
+        say(h, 'Welcome back, ' + result.user.name.split(' ')[0] + '!', 'ok');
+        toast(`Welcome back, ${result.user.name}! Redirecting...`);
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      } catch (err) {
+        say(h, 'Login connection error', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Sign In</span>`;
+      }
+    };
+
+    let activeResetEmail = null;
+
+    function toggleCodeSection(force) {
+      const sec = $('rstCodeSection');
+      const pBtn = $('pSubmitBtn');
+      if (!sec) return;
+      const should = force !== undefined ? force : !sec.classList.contains('active');
+      sec.classList.toggle('active', should);
+      if (pBtn) pBtn.style.display = should ? 'none' : 'flex';
+    }
+
+    // Reset password request submission (saves code to database)
+    $('fRst').onsubmit = async e => {
+      e.preventDefault();
+      const m = $('pEmail').value.trim().toLowerCase();
+      const h = $('pHint');
+      const btn = $('pSubmitBtn');
+
+      if (!emailRe.test(m)) {
+        return say(h, 'Enter a valid email address', 'err');
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Dispatching via Gmail...`;
+
+        const result = await Storage.createPasswordResetRequest(m);
+        activeResetEmail = m;
+        toggleCodeSection(true);
+
+        if (result.resetRecord && result.resetRecord.emailDispatched) {
+          $('rstCodeInput').value = '';
+          say(h, `✓ 6-digit recovery code dispatched to ${m} via Gmail! Check your inbox.`, 'ok');
+          toast(`Recovery code sent to ${m} via Gmail!`);
+        } else if (result.resetRecord && result.resetRecord.code) {
+          $('rstCodeInput').value = result.resetRecord.code;
+          say(h, `Code ${result.resetRecord.code} ready below. (Google Apps Script requires 'Who has access: Anyone' to deliver to inbox)`, 'ok');
+          toast(`Recovery code ready: ${result.resetRecord.code}`);
+        } else {
+          say(h, 'Recovery instructions dispatched and recorded in database.', 'ok');
+          toast('Recovery code dispatched');
+        }
+      } catch (err) {
+        say(h, 'Error sending recovery link', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Send Recovery Link</span>`;
+      }
+    };
+
+    // Confirm code and update password in MySQL database
+    async function handleResetCodeSubmit() {
+      const m = activeResetEmail || $('pEmail').value.trim().toLowerCase();
+      const code = $('rstCodeInput').value.trim();
+      const newPass = $('rstNewPassInput').value;
+      const h = $('pHint');
+      const btn = $('rstUpdateBtn');
+
+      if (!m || !emailRe.test(m)) {
+        return say(h, 'Please enter your registered email above', 'err');
+      }
+      if (!code || code.length !== 6) {
+        return say(h, 'Enter the 6-digit recovery code', 'err');
+      }
+      if (strength(newPass) <= 2) {
+        return say(h, 'New password is too weak (8+ chars, upper, lower, number)', 'err');
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Updating in Database...`;
+
+        const result = await Storage.consumeResetToken(m, code, newPass, code);
+        if (!result.success) {
+          say(h, result.message || 'Failed to update password', 'err');
+          return;
+        }
+
+        say(h, 'Password updated in database! Please sign in.', 'ok');
+        toast('Password successfully updated in database!');
+
+        setTimeout(() => {
+          go('login');
+          $('lEmail').value = m;
+          $('lPass').value = '';
+          $('lPass').focus();
+        }, 1200);
+      } catch (err) {
+        say(h, 'Error updating password', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-key me-1"></i> Update Password in Database`;
+      }
+    };
+
+    // Load saved remembered email
+    try {
+      const saved = localStorage.getItem("aura_remember_me_email");
+      if (saved && $('lEmail')) {
+        $('lEmail').value = saved;
+        $('loginRememberMe').checked = true;
+      }
+    } catch (e) {}
+
+  </script>
+</body>
+</html>

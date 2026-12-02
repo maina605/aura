@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCommerce | Curated Haute Luxury & Bespoke Goods</title>
+  <meta name="description" content="AuraCommerce is a premier luxury artisan shopping destination featuring executive timepieces, audiophile acoustics, handcrafted leather goods, and fine fragrances.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M5 8h7l7 34h31l7-22H17' fill='none' stroke='%231e88ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='52' r='4' fill='%231e88ff'/%3E%3Ccircle cx='49' cy='52' r='4' fill='%231e88ff'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=20261201_06">
+  <link rel="stylesheet" href="css/components.css?v=20261031_15">
+  <link rel="stylesheet" href="css/dashboard.css?v=20261201_11">
+  <link rel="stylesheet" href="css/circle-electric-auth.css?v=20261201_11">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Site Header & Navigation
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      
+      <!-- Businessman dashboard is available at #businessman and remains role-protected. -->
+      <a href="#storeCatalogSection" id="siteBrandLogo" class="brand-logo">
+        <div class="brand-icon-box">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        </div>
+        <div>
+          <span class="brand-name">AURA</span>
+          <span class="brand-tag">COMMERCE & CO.</span>
+        </div>
+      </a>
+
+      <!-- Realtime Search Bar -->
+      <div class="nav-search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="storeSearchInput" class="nav-search-input" placeholder="Search timepieces, leather, fragrances, audio..." autocomplete="off">
+        <span class="search-shortcut-hint">/</span>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        
+        <!-- Currency Display (Exclusively KSh) -->
+        <div class="currency-badge-fixed" title="Currency locked to Kenyan Shillings (KSh)">
+          <i class="fa-solid fa-coins text-gold me-1"></i>
+          <span><strong>KSh</strong> (Kenya)</span>
+        </div>
+
+        <!-- Storefront <-> Executive Dashboard Toggle (Only visible for registered businessmen) -->
+        <a id="merchantPortalNavBtn" class="btn btn-merchant-switch" href="#dashboard" onclick="App.toggleDashboardView(); return false;" title="Switch to Merchant Dashboard" style="display: none;">
+          <i class="fa-solid fa-gauge-high text-gold me-1"></i>
+          <span>Merchant Dashboard</span>
+        </a>
+
+        <!-- Add Product Button (Only visible after businessman registers his account) -->
+        <button id="navAddProductBtn" class="btn btn-nav-add-product" onclick="Merchant.openAddProductModal()" title="Add New Product to Store Catalog" style="display: none;">
+          <i class="fa-solid fa-plus-circle me-1"></i>
+          <span>Add Product</span>
+        </button>
+
+        <!-- Wishlist Trigger -->
+        <button class="nav-icon-btn" onclick="App.showToast('Your saved wishlist is synchronized!', 'info')" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span id="navWishlistCount" class="nav-counter-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Cart Drawer Trigger -->
+        <button class="nav-icon-btn" onclick="Cart.openDrawer()" title="Shopping Bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="navCartCount" class="nav-counter-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Guest Actions (When Not Logged In) -->
+        <div id="navGuestActions" class="guest-nav-box">
+          <button class="btn btn-secondary" onclick="App.openAuthModal('login')">
+            <i class="fa-regular fa-user"></i>
+            <span>Sign In</span>
+          </button>
+        </div>
+
+        <!-- Authenticated User Actions -->
+        <div id="navUserActions" class="user-account-badge" style="display: none;">
+          <div class="user-text-info">
+            <span id="navUserName" class="user-name-text">Alexander Vance</span>
+            <span id="navUserRole" class="role-badge merchant">Store Owner</span>
+          </div>
+          <button class="nav-icon-btn" style="width: 28px; height: 28px; border: none; background: transparent;" onclick="App.openCustomerOrdersModal()" title="View Orders History">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </button>
+          <button class="nav-icon-btn" style="width: 28px; height: 28px; border: none; background: transparent;" onclick="Auth.logout()" title="Sign Out">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VIEW 1: Customer Storefront
+       ========================================================================== -->
+  <main id="storefrontView" style="display: none;">
+    
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>AUTUMN / WINTER 2026 PRIVATE SELECTION</span>
+        </div>
+        <h1 class="hero-title">
+          Curated Luxury For The <span>Discerning Collector.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover certified bespoke mechanical timepieces, master-crafted Italian leather goods, 
+          audiophile acoustics, and rare botanical fragrances with transparent pricing and global express concierge delivery.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#storeCatalogSection" class="btn btn-primary">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore Collection</span>
+          </a>
+          <button class="btn btn-secondary" onclick="App.openCustomerOrdersModal()">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Track Order</span>
+          </button>
+        </div>
+
+        <!-- Trust Features Bar -->
+        <div class="hero-features-bar">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <div class="feature-title">Certified Authenticity</div>
+              <div class="feature-desc">Individually verified with cryptographic certificate</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <div>
+              <div class="feature-title">Complimentary Courier</div>
+              <div class="feature-desc">White-glove express insured delivery worldwide</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+              <div class="feature-title">24/7 VIP Concierge</div>
+              <div class="feature-desc">Direct personal styling & executive advisory</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <section id="storeCatalogSection" class="store-section">
+      <div class="container">
+        
+        <!-- Filter Toolbar -->
+        <div class="catalog-header-bar">
+          <div class="catalog-title-group">
+            <h2>The Curated Gallery</h2>
+            <p id="storeProductCount">Loading products...</p>
+          </div>
+
+          <div class="catalog-controls">
+            <!-- Price Slider (Locked to KSh) -->
+            <div class="price-slider-box">
+              <span>Max Price:</span>
+              <input type="range" id="priceRangeSlider" min="10000" max="300000" step="5000" value="300000">
+              <strong id="priceRangeValue" class="text-gold">KSh 300,000</strong>
+            </div>
+
+            <!-- Sort By -->
+            <select id="storeSortSelect" class="sort-select">
+              <option value="featured">✨ Featured Selection</option>
+              <option value="price-low">💰 Price: Low to High</option>
+              <option value="price-high">💎 Price: High to Low</option>
+              <option value="rating">⭐ Customer Rating</option>
+              <option value="newest">🕒 Recently Added</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills Bar -->
+        <div id="categoryPillsContainer" class="category-pills">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Products Responsive Grid -->
+        <div id="productGridContainer" class="product-grid">
+          <!-- Dynamically populated by Store.renderProducts() -->
+
+<!-- Register Portal after products -->
+<section id="registerPortal" class="register-portal">
+  <div class="container">
+    <h2>Join AuraCommerce</h2>
+    <p>Enjoy exclusive deals, track orders, and manage your store.</p>
+    <button class="btn btn-primary" onclick="App.openAuthModal('register')">Register Now</button>
+  </div>
+</section>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="aboutAura" class="about-story-section" aria-labelledby="aboutAuraTitle">
+      <div class="container">
+        <div class="about-story-card">
+          <div class="about-story-copy">
+            <p class="about-story-kicker"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> THE AURA STORY</p>
+            <h2 id="aboutAuraTitle">Find something special. Make it part of your story.</h2>
+            <p class="about-story-lead">At AuraCommerce, we believe the right piece can make an everyday moment feel memorable.</p>
+            <p>That’s why we bring distinctive timepieces, crafted leather goods, immersive audio, fine fragrance, and standout accessories together in one curated gallery. Whether you’re treating yourself or choosing a gift, discover pieces selected for their style, character, and place in everyday life.</p>
+            <p>Shopping should feel just as good as finding the right thing. Explore clear prices in Kenyan shillings, browse at your own pace, and reach out whenever you need a hand. Your next favorite find could be just around the corner.</p>
+            <a class="btn btn-primary about-story-cta" href="#storeCatalogSection">Explore the Collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="about-story-highlights" aria-label="The AuraCommerce shopping experience">
+            <div class="about-story-highlight">
+              <i class="fa-solid fa-compass" aria-hidden="true"></i>
+              <div><strong>A collection to discover</strong><span>Explore distinctive finds across our curated categories.</span></div>
+            </div>
+            <div class="about-story-highlight">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i>
+              <div><strong>Clear KSh pricing</strong><span>Know what you’re choosing, with prices shown in Kenyan shillings.</span></div>
+            </div>
+            <div class="about-story-highlight">
+              <i class="fa-solid fa-comments" aria-hidden="true"></i>
+              <div><strong>Here when you need us</strong><span>Contact our team for help with a product or your order.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 2: Businessman Executive Management
+       ========================================================================== -->
+  <section id="merchantDashboardView" class="merchant-dashboard-view" style="display: none;">
+    <div class="container">
+
+      <!-- Businessman Registration Welcome & Add Product Prompt -->
+      <div id="businessmanWelcomeBanner" class="businessman-welcome-banner" style="display: none;">
+        <div class="businessman-welcome-text">
+          <h4><i class="fa-solid fa-crown text-gold"></i> Welcome, <span id="welcomeMerchantName">Store Owner</span>!</h4>
+          <p>Your businessman account has been registered successfully. The <strong>Add Product</strong> button is now unlocked and you can add pieces directly to your luxury store catalog.</p>
+        </div>
+        <div class="businessman-welcome-actions">
+          <button class="btn btn-primary" onclick="Merchant.openAddProductModal()">
+            <i class="fa-solid fa-plus-circle me-1"></i> Add Product Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Merchant Banner & Store Meta -->
+      <div class="merchant-banner-card">
+        <div class="merchant-store-profile">
+          <div class="merchant-logo-emblem">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <h1 class="merchant-store-name">Vance Luxury Haute Goods</h1>
+            <div class="merchant-store-sub">
+              <span><i class="fa-solid fa-circle-check text-gold"></i> Verified Merchant Account</span>
+              <span>•</span>
+              <span>Owner: <strong>Alexander Vance</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="merchant-quick-actions">
+          <button class="btn btn-secondary" onclick="App.switchView('store')">
+            <i class="fa-solid fa-store me-1"></i>
+            <span>View Customer Store</span>
+          </button>
+          <button class="btn btn-primary" onclick="Merchant.openAddProductModal()">
+            <i class="fa-solid fa-plus-circle"></i>
+            <span>Add New Product</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Executive Metric Cards -->
+      <div class="merchant-stats-grid">
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <span class="kpi-label">Gross Sales Revenue</span>
+            <span id="statTotalRevenue" class="kpi-value">$2,895.00</span>
+            <span class="kpi-trend"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% this week</span>
+          </div>
+          <div class="kpi-icon-box kpi-icon-gold">
+            <i class="fa-solid fa-vault"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <span class="kpi-label">Customer Orders</span>
+            <span id="statTotalOrders" class="kpi-value">3</span>
+            <span class="kpi-trend"><i class="fa-solid fa-box"></i> 100% fulfillment rate</span>
+          </div>
+          <div class="kpi-icon-box kpi-icon-emerald">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <span class="kpi-label">Active Catalog Products</span>
+            <span id="statTotalProducts" class="kpi-value">6</span>
+            <span class="kpi-trend"><i class="fa-solid fa-tags"></i> Across 5 Luxury Sectors</span>
+          </div>
+          <div class="kpi-icon-box kpi-icon-purple">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <span class="kpi-label">Low Stock Inventory Alerts</span>
+            <span id="statLowStock" class="kpi-value text-gold">1</span>
+            <span class="kpi-trend" style="color: var(--accent-amber);"><i class="fa-solid fa-triangle-exclamation"></i> Immediate restock suggested</span>
+          </div>
+          <div class="kpi-icon-box kpi-icon-amber">
+            <i class="fa-solid fa-warehouse"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merchant Navigation Tabs -->
+      <div class="merchant-tabs-nav">
+        <button id="merchantTabBtn-products" class="merchant-nav-tab active" onclick="Merchant.switchMerchantTab('products')">
+          <i class="fa-solid fa-box-archive"></i>
+          <span>Products & Pricing (${Storage.getProducts().length})</span>
+        </button>
+        <button id="merchantTabBtn-orders" class="merchant-nav-tab" onclick="Merchant.switchMerchantTab('orders')">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>Order Fulfillment (${Storage.getOrders().length})</span>
+        </button>
+        <button id="merchantTabBtn-messages" class="merchant-nav-tab" onclick="Merchant.switchMerchantTab('messages')">
+          <i class="fa-solid fa-inbox"></i>
+          <span>Customer Messages (<span id="merchantMessagesCount">0</span>)</span>
+        </button>
+        <button id="merchantTabBtn-analytics" class="merchant-nav-tab" onclick="Merchant.switchMerchantTab('analytics')">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Sales Analytics</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: Products Inventory Management -->
+      <div id="merchantTabPanel-products">
+        
+        <!-- Products Operations Toolbar -->
+        <div class="merchant-toolbar">
+          <div class="merchant-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="merchantProductSearch" placeholder="Filter inventory by name or category...">
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <select id="merchantCategoryFilter" class="form-select" style="width: auto; padding: 10px 14px;">
+              <option value="All">All Categories</option>
+              <option value="Watches">Watches</option>
+              <option value="Audio">Audio</option>
+              <option value="Leather Goods">Leather Goods</option>
+              <option value="Fragrance">Fragrance</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+
+            <button class="btn btn-primary" onclick="Merchant.openAddProductModal()">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Product</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="merchant-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Item</th>
+                  <th>Title & Specs</th>
+                  <th>Category</th>
+                  <th>Selling Price</th>
+                  <th>Stock Units</th>
+                  <th>Store Visibility</th>
+                  <th style="text-align: right; width: 110px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="merchantProductsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB PANEL 2: Customer Orders Management -->
+      <div id="merchantTabPanel-orders" style="display: none;">
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="merchant-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items Purchased</th>
+                  <th>Gross Amount</th>
+                  <th>Placed Date</th>
+                  <th>Fulfillment Status</th>
+                  <th style="text-align: right;">View</th>
+                </tr>
+              </thead>
+              <tbody id="merchantOrdersTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: Customer Messages -->
+      <div id="merchantTabPanel-messages" style="display: none;">
+        <div class="table-card merchant-messages-panel">
+          <div class="merchant-messages-heading">
+            <div>
+              <h3>Customer Messages</h3>
+              <p>Messages submitted through the storefront contact form. Reply by email to reach the customer.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="Merchant.loadMessages()">
+              <i class="fa-solid fa-rotate-right me-1"></i> Refresh
+            </button>
+          </div>
+          <div id="merchantMessagesStatus" class="merchant-messages-status" aria-live="polite"></div>
+          <div id="merchantMessagesList" class="merchant-messages-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 4: Sales Analytics -->
+      <div id="merchantTabPanel-analytics" style="display: none;">
+        <div class="analytics-grid">
+          
+          <!-- Monthly Performance Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-card-title">2026 Monthly Sales Trajectory</h3>
+                <p class="text-muted" style="font-size: 0.85rem;">Total annual gross transaction volume: $324,800</p>
+              </div>
+              <span class="badge badge-primary">Haute Index +24%</span>
+            </div>
+
+            <div class="chart-bars-wrap">
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 45%;" data-val="$18,400"></div>
+                <span class="chart-bar-label">May</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 60%;" data-val="$24,200"></div>
+                <span class="chart-bar-label">Jun</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 52%;" data-val="$21,000"></div>
+                <span class="chart-bar-label">Jul</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 75%;" data-val="$31,500"></div>
+                <span class="chart-bar-label">Aug</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 85%;" data-val="$38,900"></div>
+                <span class="chart-bar-label">Sep</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-pillar" style="height: 100%;" data-val="$48,200"></div>
+                <span class="chart-bar-label">Oct (Current)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales Channels -->
+          <div class="channel-breakdown-card">
+            <h3 class="chart-card-title">Revenue Channels</h3>
+            <p class="text-muted" style="font-size: 0.85rem;">Source of customer acquisition</p>
+
+            <div class="channel-list">
+              <div class="channel-item">
+                <div class="channel-info-row">
+                  <span>Direct VIP Web Store</span>
+                  <strong>58% ($188,384)</strong>
+                </div>
+                <div class="channel-bar-bg">
+                  <div class="channel-bar-fill" style="width: 58%; background: var(--gold-primary);"></div>
+                </div>
+              </div>
+
+              <div class="channel-item">
+                <div class="channel-info-row">
+                  <span>Private Concierge Orders</span>
+                  <strong>24% ($77,952)</strong>
+                </div>
+                <div class="channel-bar-bg">
+                  <div class="channel-bar-fill" style="width: 24%; background: var(--accent-purple);"></div>
+                </div>
+              </div>
+
+              <div class="channel-item">
+                <div class="channel-info-row">
+                  <span>International Boutiques</span>
+                  <strong>18% ($58,464)</strong>
+                </div>
+                <div class="channel-bar-bg">
+                  <div class="channel-bar-fill" style="width: 18%; background: var(--accent-emerald);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <section id="contact" class="contact-area" aria-labelledby="contactHeading">
+        <div class="contact-grid">
+          <div class="contact-card contact-channels">
+            <h2 id="contactHeading"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Our Contact Channels</h2>
+            <p class="contact-card-intro">Reach AuraCommerce through the channel that works best for you.</p>
+            <ul class="contact-channel-list">
+              <li class="contact-channel">
+                <span class="contact-icon phone-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                <span class="contact-channel-copy"><strong>Phone Number</strong><span>0180102923</span></span>
+                <a class="contact-action" href="tel:+254180102923">Call Now</a>
+              </li>
+              <li class="contact-channel">
+                <span class="contact-icon whatsapp-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                <span class="contact-channel-copy"><strong>WhatsApp</strong><span>0180102923</span></span>
+                <a class="contact-action" href="https://wa.me/254180102923" target="_blank" rel="noopener noreferrer">Chat Now</a>
+              </li>
+              <li class="contact-channel">
+                <span class="contact-icon tiktok-icon"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span>
+                <span class="contact-channel-copy"><strong>TikTok</strong><span>@maish5785</span></span>
+                <a class="contact-action" href="https://www.tiktok.com/@maish5785" target="_blank" rel="noopener noreferrer">Follow</a>
+              </li>
+              <li class="contact-channel">
+                <span class="contact-icon facebook-icon"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>
+                <span class="contact-channel-copy"><strong>Facebook</strong><span>Davi mash mash</span></span>
+                <a class="contact-action" href="https://www.facebook.com/search/top/?q=Davi%20mash%20mash" target="_blank" rel="noopener noreferrer">Find Us</a>
+              </li>
+              <li class="contact-channel">
+                <span class="contact-icon instagram-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span class="contact-channel-copy"><strong>Instagram</strong><span>@david938327</span></span>
+                <a class="contact-action" href="https://www.instagram.com/david938327/" target="_blank" rel="noopener noreferrer">Follow</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card contact-message">
+            <h2><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send Us a Message</h2>
+            <p class="contact-card-intro">Send us your question and our team will reply to the email address you provide.</p>
+            <form class="contact-form" onsubmit="App.sendContactMessage(this, event)">
+              <label>
+                <span>Full Name <b>*</b></span>
+                <input name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+              </label>
+              <label>
+                <span>Email Address <b>*</b></span>
+                <input name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+              </label>
+              <label>
+                <span>Phone Number <small>(Optional)</small></span>
+                <input name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number">
+              </label>
+              <label>
+                <span>Subject <b>*</b></span>
+                <select name="subject" required>
+                  <option value="" selected disabled>Select a subject</option>
+                  <option>Order and delivery</option>
+                  <option>Product enquiry</option>
+                  <option>Returns and support</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                <span>Your Message <b>*</b></span>
+                <textarea name="message" rows="3" placeholder="Type your message here..." required></textarea>
+              </label>
+              <button class="btn contact-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="contact-trust-strip" aria-label="Customer service highlights">
+          <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><strong>Secure Checkout</strong><small>Shop with confidence</small></span></div>
+          <div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span><strong>Fast Delivery</strong><small>Across Kenya</small></span></div>
+          <div><i class="fa-solid fa-headset" aria-hidden="true"></i><span><strong>Customer Support</strong><small>We're here to help</small></span></div>
+          <div class="contact-trust-brand"><strong>Aura Commerce</strong><small>Shop Smart. Live Better.</small></div>
+        </div>
+      </section>
+
+      <div class="footer-grid">
+        
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 16px;">
+            <div class="brand-icon-box"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+            <span class="brand-name">AURA COMMERCE</span>
+          </div>
+          <p>
+            An elite digital marketplace engineered for modern businessmen, luxury houses, and independent craftsmen to sell premier products directly to worldwide connoisseurs.
+          </p>
+          <div class="payment-methods-icons">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-amex"></i>
+            <i class="fa-brands fa-cc-paypal"></i>
+            <i class="fa-brands fa-apple-pay"></i>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sectors</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:Store.selectCategory('Watches')">Automatic Watches</a></li>
+            <li><a href="javascript:Store.selectCategory('Audio')">Planar Audio</a></li>
+            <li><a href="javascript:Store.selectCategory('Leather Goods')">Italian Leather</a></li>
+            <li><a href="javascript:Store.selectCategory('Fragrance')">Artisan Fragrance</a></li>
+            <li><a href="javascript:Store.selectCategory('Accessories')">Titanium Eyewear</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Client Services</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:App.openAuthModal('login')">Customer Sign In</a></li>
+            <li><a href="javascript:App.openCustomerOrdersModal()">Track Your Shipment</a></li>
+            <li><a href="javascript:App.openAuthModal('forgot')">Recover Password</a></li>
+            <li><a href="#aboutAura">Our Story</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#storeCatalogSection">Bespoke Catalog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>VIP Newsletter</h4>
+          <p>Receive embargoed previews of private auctions and limited production runs.</p>
+          <div class="newsletter-box">
+            <input type="email" class="newsletter-input" placeholder="executive@domain.com">
+            <button class="btn btn-primary" onclick="App.showToast('Subscribed to private dispatch.', 'success')">Join</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 AuraCommerce Haute Goods. All rights reserved. Encrypted with 256-bit SSL.
+          <a href="#merchant" class="stealth-owner-key" title="Private Owner Access" style="opacity: 0.15; color: inherit; text-decoration: none; margin-left: 8px; font-size: 0.72rem; cursor: pointer;">
+            <i class="fa-solid fa-key"></i>
+          </a>
+        </div>
+        <div style="display: flex; gap: 18px;">
+          <a href="privacy.html" class="text-muted">Privacy Policy</a>
+          <a href="#" class="text-muted">Terms of Carriage</a>
+          <a href="#" class="text-muted">Certificate of Origin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL 0: Businessman Registration (Available at #businessman-register)
+       ========================================================================== -->
+  <div id="privateBusinessmanModal" class="modal-backdrop">
+    <div class="businessman-registration-container">
+      <div class="businessman-registration-card">
+        
+        <!-- Businessman account registration -->
+        <div class="businessman-registration-panel">
+          <div class="modal-header" style="border-bottom: 1px solid rgba(212, 175, 55, 0.25);">
+            <h3 class="modal-title" style="color: var(--gold-primary); font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-crown text-gold"></i> Register Businessman Account
+            </h3>
+            <button type="button" class="modal-close-btn" onclick="App.closeModal('privateBusinessmanModal')">&times;</button>
+          </div>
+          
+          <div class="modal-body" style="padding: 22px; text-align: left;">
+            <div style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; text-align: center; color: var(--gold-light); font-size: 0.82rem; font-weight: 600;">
+              <i class="fa-solid fa-lock text-gold me-1"></i> Create a Businessman account to manage your store and add products.
+            </div>
+
+            <div id="privateBmRegAlert" class="alert-box" style="display: none; margin-bottom: 12px;"></div>
+
+            <form id="privateBusinessmanRegForm" onsubmit="App.handlePrivateBusinessmanRegister(event)">
+              <div class="form-group" style="margin-bottom: 10px;">
+                <label class="form-label" for="bmRegName" style="font-size: 0.82rem; margin-bottom: 3px;">Full Legal Name (Two Names Required) *</label>
+                <input type="text" id="bmRegName" class="form-input" placeholder="e.g. Alexander Vance" style="padding: 9px 12px;" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 10px;">
+                <label class="form-label" for="bmRegStoreName" style="font-size: 0.82rem; margin-bottom: 3px;">Store Name / Luxury Brand *</label>
+                <input type="text" id="bmRegStoreName" class="form-input" placeholder="e.g. Vance Luxury Goods" style="padding: 9px 12px;" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 10px;">
+                <label class="form-label" for="bmRegEmail" style="font-size: 0.82rem; margin-bottom: 3px;">Businessman Email Address *</label>
+                <input type="email" id="bmRegEmail" class="form-input" placeholder="businessman@domain.com" style="padding: 9px 12px;" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label class="form-label" for="bmRegPassword" style="font-size: 0.82rem; margin-bottom: 3px;">Password (Min 8 chars, Upper, Lower & Number) *</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="bmRegPassword" class="form-input" placeholder="Create strong password" style="padding: 9px 42px 9px 12px;" required>
+                  <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="bmRegPassword" title="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="btnSubmitBmReg" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 0.96rem; justify-content: center; font-weight: 700; margin-bottom: 12px; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);">
+                <i class="fa-solid fa-crown me-2"></i> Register Businessman Account
+              </button>
+            </form>
+
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px; text-align: center;">
+              <button type="button" class="businessman-customer-login-link" onclick="App.closeModal('privateBusinessmanModal'); App.openAuthModal('login');">
+                <i class="fa-solid fa-arrow-right-to-bracket text-gold"></i>
+                <span>Already registered? <strong>Sign in from Customer Sign In</strong></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: Customer Circle Electric Login, Registration & Recovery
+       ========================================================================== -->
+  <div id="authModal" class="modal-backdrop circle-auth-modal-backdrop">
+    <div class="circle-auth-wrapper">
+
+      <!-- Close Button -->
+      <button type="button" class="circle-modal-close" onclick="App.closeModal('authModal')" title="Close Login Window">&times;</button>
+
+      <!-- The Electric Ring & Disc Container -->
+      <div class="wrap" id="wrap">
+        <div class="ring"></div>
+        <div class="disc"></div>
+        <div class="scene">
+          <div class="flip" id="flip">
+
+            <!-- FACE 1: CUSTOMER LOGIN -->
+            <section class="face f-login">
+              <h2>Login</h2>
+              <form id="fLogin" novalidate>
+                <input type="email" id="lEmail" placeholder="Email" autocomplete="email" required>
+                <div class="password-input-wrap">
+                  <input type="password" id="lPass" placeholder="Password" autocomplete="current-password" required>
+                  <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="lPass" title="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="remember-me-container">
+                  <label class="remember-me-label" for="loginRememberMe">
+                    <input type="checkbox" id="loginRememberMe" class="remember-checkbox" required>
+                    <span class="custom-checkbox-box" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                    <span class="remember-label-text">Remember me (required to sign in)</span>
+                  </label>
+                </div>
+                <div class="hint" id="lHint"></div>
+                <button type="submit" class="go" id="lSubmitBtn">
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                  <span>Sign In</span>
+                </button>
+              </form>
+
+              <div class="links">
+                <a data-go="rst">Forgot password?</a>
+                <a data-go="reg">Create account</a>
+              </div>
+            </section>
+
+            <!-- FACE 2: CUSTOMER CREATE ACCOUNT -->
+            <section class="face f-reg">
+              <h2>Create Account</h2>
+              <p class="auth-subtitle">Join us today and get started</p>
+              <form id="fReg" novalidate>
+                <div class="auth-field">
+                  <i class="fa-solid fa-user" aria-hidden="true"></i>
+                  <input type="text" id="rName" placeholder="Full Name" autocomplete="name" required>
+                </div>
+                <div class="auth-field">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                  <input type="email" id="rEmail" placeholder="Email Address" autocomplete="email" required>
+                </div>
+                <div class="auth-field">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                  <input type="tel" id="rPhone" placeholder="Phone Number" autocomplete="tel" required>
+                </div>
+                <div class="password-input-wrap">
+                  <i class="fa-solid fa-lock auth-password-icon" aria-hidden="true"></i>
+                  <input type="password" id="rPass" placeholder="Password" autocomplete="new-password" required>
+                  <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rPass" title="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="meter"><i id="mBar"></i></div>
+                <div class="password-input-wrap">
+                  <i class="fa-solid fa-lock auth-password-icon" aria-hidden="true"></i>
+                  <input type="password" id="rConf" placeholder="Confirm Password" autocomplete="new-password" required>
+                  <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rConf" title="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="hint" id="rHint">Use 8+ chars, upper &amp; lower case, number, symbol</div>
+                <button type="submit" class="go" id="rSubmitBtn">
+                  <i class="fa-solid fa-user-plus"></i>
+                  <span>Sign Up</span>
+                </button>
+              </form>
+              <div class="auth-divider"><span>Or</span></div>
+              <div id="googleSignupButton" class="google-signin-slot"></div>
+              <p id="googleSignupStatus" class="google-signin-status" aria-live="polite"></p>
+              <div class="links">
+                <a class="auth-switch-link" data-go="login">Already have an account? <strong>Log in</strong></a>
+              </div>
+            </section>
+
+            <!-- FACE 3: PASSWORD RECOVERY -->
+            <section class="face f-rst">
+              <h2>Reset Password</h2>
+              <p class="sub">Enter your email and we’ll send a recovery link.</p>
+              <form id="fRst" novalidate>
+                <input type="email" id="pEmail" placeholder="Email address" autocomplete="email" required>
+                <div class="hint" id="pHint"></div>
+                <button type="submit" class="go" id="pSubmitBtn">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Send Recovery Link</span>
+                </button>
+              </form>
+
+              <!-- Recovery Code Entry Box -->
+              <div id="rstCodeSection" class="circle-code-reveal-box">
+                <input type="text" id="rstCodeInput" placeholder="6-digit recovery code" maxlength="6" style="text-align: center; letter-spacing: 3px;">
+                <div class="password-input-wrap">
+                  <input type="password" id="rstNewPassInput" placeholder="New strong password">
+                  <button type="button" class="btn-toggle-password" data-password-toggle aria-label="Show password" aria-controls="rstNewPassInput" title="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <button type="button" class="go" onclick="Auth.handleCircleResetCodeSubmit()">
+                  <i class="fa-solid fa-key me-1"></i> Update Password
+                </button>
+              </div>
+
+              <div class="links">
+                <a data-go="login">Back to login</a>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="circle-auth-bottom-controls">
+        <button type="button" class="circle-dismiss-btn" onclick="App.closeModal('authModal')">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: Simulated Interactive Email Inbox Viewer
+       ========================================================================== -->
+  <div id="simulatedEmailModal" class="modal-backdrop">
+    <div class="modal-window sim-email-window">
+      
+      <!-- Mac-style Chrome Bar -->
+      <div class="sim-email-chrome-bar">
+        <div class="sim-window-dots">
+          <div class="sim-dot dot-red" onclick="App.closeModal('simulatedEmailModal')"></div>
+          <div class="sim-dot dot-yellow"></div>
+          <div class="sim-dot dot-green"></div>
+        </div>
+        <span class="sim-chrome-title"><i class="fa-solid fa-envelope me-1"></i> AuraMail Dispatch Server • INBOX</span>
+        <button onclick="App.closeModal('simulatedEmailModal')" style="color: var(--text-muted); font-size: 0.85rem;">&times;</button>
+      </div>
+
+      <!-- Email Header Details -->
+      <div class="sim-email-header">
+        <div class="sim-email-meta-row">
+          <span><strong>From:</strong> AuraCommerce Security &lt;security@auracommerce.com&gt;</span>
+          <span id="simEmailDate" class="text-muted">10:45 AM</span>
+        </div>
+        <div class="sim-email-meta-row">
+          <span><strong>To:</strong> <span id="simEmailTo" class="text-gold">user@domain.com</span></span>
+          <span class="badge badge-primary"><i class="fa-solid fa-shield-check me-1"></i> TLS 1.3 Verified</span>
+        </div>
+        <h3 class="sim-email-subject">
+          <i class="fa-solid fa-key text-gold me-2"></i> AuraCommerce: Password Reset Request
+        </h3>
+      </div>
+
+      <!-- Email Body Content -->
+      <div class="sim-email-body">
+        <p>Dear Valued Client,</p>
+        <p style="margin-top: 10px;">
+          We received an authorized request to reset the password associated with your AuraCommerce account. 
+          Use the secure 6-digit verification code below to authorize your credential update:
+        </p>
+
+        <!-- 6-Digit Code Highlight Box -->
+        <div class="sim-code-card">
+          <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">Security Verification Code</span>
+          <div id="simEmailCode" class="sim-code-digits">849201</div>
+          <button type="button" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.8rem;" onclick="Auth.copyRecoveryCode()">
+            <i class="fa-regular fa-copy me-1"></i> Copy Code
+          </button>
+        </div>
+
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+          Alternatively, click the instant 1-click reset button below to verify automatically:
+        </p>
+
+        <button id="simEmailActionBtn" class="sim-email-action-link">
+          <i class="fa-solid fa-bolt me-2"></i> Reset Password Now (One-Click Link)
+        </button>
+
+        <p style="margin-top: 24px; font-size: 0.78rem; color: var(--text-subtle); border-top: 1px solid var(--bg-surface-border); padding-top: 14px;">
+          This security link is valid for 15 minutes. If you did not initiate this request, please contact the Aura VIP Concierge immediately.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: Product Quick View & Specifications
+       ========================================================================== -->
+  <div id="quickViewModal" class="modal-backdrop">
+    <div class="modal-window quick-view-window">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-gem text-gold"></i> Product Details</h3>
+        <button class="modal-close-btn" onclick="App.closeModal('quickViewModal')">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="quick-view-grid">
+          
+          <div class="qv-image-box">
+            <img id="qvImage" src="" alt="Product Showcase">
+          </div>
+
+          <div>
+            <div class="qv-meta-top">
+              <span id="qvCategory" class="qv-category">Timepieces</span>
+              <span id="qvStockBadge" class="stock-status in-stock">In Stock</span>
+            </div>
+
+            <h2 id="qvTitle" class="qv-title">Chronos Regalia Automatic Watch</h2>
+
+            <div class="product-rating" style="margin-bottom: 14px;">
+              <i class="fa-solid fa-star"></i>
+              <strong id="qvRating">4.9</strong>
+              <span id="qvReviews" class="reviews-count">(128 customer reviews)</span>
+            </div>
+
+            <div class="qv-price-row">
+              <span id="qvPrice" class="qv-price">$1,450.00</span>
+              <span id="qvOrigPrice" class="qv-orig-price">$1,800.00</span>
+            </div>
+
+            <p id="qvDescription" class="qv-desc"></p>
+
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--gold-light);">Technical Specifications:</h4>
+            <div id="qvSpecsContainer" class="specs-matrix">
+              <!-- Dynamically populated -->
+            </div>
+
+            <div class="qv-actions-row">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="text-muted" style="font-size: 0.85rem;">Qty:</span>
+                <input type="number" id="qvQuantity" value="1" min="1" max="99" class="form-input" style="width: 70px; text-align: center; padding: 10px 8px;">
+              </div>
+              <button id="qvAddToCartBtn" class="btn btn-primary" style="flex: 1;">
+                <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+              </button>
+              <button id="qvBuyNowBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-bolt"></i> Instant Buy
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 4: Businessman Product Creator & Editor
+       ========================================================================== -->
+  <div id="merchantProductModal" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 id="merchantModalTitle" class="modal-title">
+          <i class="fa-solid fa-plus-circle text-gold"></i> Add New Product to Store
+        </h3>
+        <button class="modal-close-btn" onclick="App.closeModal('merchantProductModal')">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="merchantProductForm">
+          
+          <div class="form-group">
+            <label class="form-label" for="prodTitle">Product Name / Title *</label>
+            <input type="text" id="prodTitle" class="form-input" placeholder="e.g. Masterwork Chronograph Series X" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prodCategory">
+                <i class="fa-solid fa-tags text-gold me-1"></i> Category (Write Your Choice) *
+              </label>
+              <input type="text" id="prodCategory" class="form-input" list="categoryOptionsList" placeholder="e.g. Watches, Shoes, Electronics, Clothes..." autocomplete="off" required>
+              <datalist id="categoryOptionsList">
+                <option value="Watches">
+                <option value="Audio">
+                <option value="Leather Goods">
+                <option value="Fragrance">
+                <option value="Accessories">
+                <option value="High-Jewelry">
+                <option value="Footwear & Shoes">
+                <option value="Apparel & Clothing">
+                <option value="Electronics">
+                <option value="Beauty & Cosmetics">
+                <option value="Home & Living">
+              </datalist>
+              <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">
+                Write any custom category of your choice or choose from suggestions.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodBadge">Promotional Tag / Badge</label>
+              <input type="text" id="prodBadge" class="form-input" placeholder="e.g. Bestseller, Limited Edition, New Arrival">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prodPrice">Selling Price (KSh) *</label>
+              <input type="number" id="prodPrice" class="form-input" step="any" min="0" placeholder="188500" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodOriginalPrice">Original Strikethrough Price (KSh)</label>
+              <input type="number" id="prodOriginalPrice" class="form-input" step="any" min="0" placeholder="220000 (optional)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodStock">Available Stock Inventory (Units) *</label>
+            <input type="number" id="prodStock" class="form-input" min="0" value="10" required>
+          </div>
+
+          <!-- Product Image Selector with Camera Snapshot -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label class="form-label" style="margin: 0;"><i class="fa-solid fa-camera text-gold me-1"></i> Product Imagery & Live Camera</label>
+              <button type="button" class="btn-text-link" style="font-size: 0.78rem; color: var(--gold-light);" onclick="Merchant.resetProductImage()">
+                <i class="fa-solid fa-rotate-left me-1"></i> Reset Image
+              </button>
+            </div>
+
+            <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px;">
+              <div class="product-image-preview-wrap">
+                <img id="prodImagePreview" src="assets/images/watch.jpg" alt="Preview" style="width: 90px; height: 90px; border-radius: var(--radius-md); object-fit: cover; border: 1.5px solid var(--gold-primary); box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                <span id="prodImageSourceBadge" class="image-source-badge" style="display: none;">
+                  <i class="fa-solid fa-camera"></i> Camera
+                </span>
+              </div>
+              <div style="flex: 1;">
+                <!-- Product image selection and cropping -->
+                <div class="camera-action-buttons-row">
+                  <button type="button" class="btn btn-camera-trigger" onclick="Merchant.openCameraModal()">
+                    <i class="fa-solid fa-camera me-1"></i> Take Photo with Camera
+                  </button>
+                  <label class="btn btn-secondary btn-mobile-camera-btn" for="prodGalleryImageFile" title="Choose a photo from your gallery or files">
+                    <i class="fa-solid fa-images me-1"></i> Gallery / Files
+                  </label>
+                  <label class="btn btn-secondary btn-mobile-camera-btn" for="prodCameraCaptureFile" title="Open the device camera">
+                    <i class="fa-solid fa-mobile-screen-button me-1"></i> Phone Camera
+                  </label>
+                  <input type="file" id="prodGalleryImageFile" class="camera-file-input" accept="image/*">
+                  <input type="file" id="prodCameraCaptureFile" class="camera-file-input" accept="image/*" capture="environment">
+                  <button type="button" id="prodCropImageBtn" class="btn btn-secondary" onclick="Merchant.openCropModal()" disabled>
+                    <i class="fa-solid fa-crop-simple me-1"></i> Crop Image
+                  </button>
+                </div>
+
+                <div style="margin-top: 10px;">
+                  <select id="prodPresetSelect" class="form-select" style="margin-bottom: 8px;">
+                    <!-- Populated by Merchant.populateImagePresets() -->
+                  </select>
+                  <input type="text" id="prodImageUrl" class="form-input" placeholder="Image URL or captured camera data..." value="assets/images/watch.jpg">
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+              <span><i class="fa-solid fa-circle-info text-gold me-1"></i> Take a live photo, choose from your gallery/files, or use your phone camera. You can crop the selected image before saving.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodDescription">Product Editorial Story & Description</label>
+            <textarea id="prodDescription" class="form-textarea" rows="4" placeholder="Detail the craftsmanship, materials, dimensions, and exclusivity of this piece..."></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+            <button type="button" class="btn btn-secondary" onclick="App.closeModal('merchantProductModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-save"></i> Save Product to Catalog
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 5: Checkout & Interactive 3D Payment
+       ========================================================================== -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal-window checkout-window">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-shield-check text-gold"></i> Executive Checkout</h3>
+        <button class="modal-close-btn" onclick="App.closeModal('checkoutModal')">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="checkoutOrderForm">
+          <div class="checkout-grid">
+            
+            <!-- Left: Shipping & Payment -->
+            <div>
+              <h4 style="margin-bottom: 14px; font-size: 1.05rem; color: var(--gold-light);">1. White-Glove Shipping Destination</h4>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkoutFullName">Recipient Full Name *</label>
+                  <input type="text" id="checkoutFullName" class="form-input" placeholder="Julian Montgomery" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="checkoutEmail">Email for Tracking Receipt *</label>
+                  <input type="email" id="checkoutEmail" class="form-input" placeholder="j.montgomery@domain.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="checkoutStreet">Street Address & Suite/Penthouse *</label>
+                <input type="text" id="checkoutStreet" class="form-input" placeholder="432 Park Avenue, Penthouse 6" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkoutCity">City *</label>
+                  <input type="text" id="checkoutCity" class="form-input" placeholder="New York" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="checkoutPostal">Postal / ZIP Code *</label>
+                  <input type="text" id="checkoutPostal" class="form-input" placeholder="10022" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="checkoutCountry">Country</label>
+                <select id="checkoutCountry" class="form-select">
+                  <option value="Kenya">Kenya (East Africa)</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="France">France</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Switzerland">Switzerland</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Japan">Japan</option>
+                </select>
+              </div>
+
+              <h4 style="margin: 24px 0 14px 0; font-size: 1.05rem; color: var(--gold-light);">2. Payment Method</h4>
+              
+              <!-- Payment Method: Strictly Lipa na M-PESA -->
+              <div class="payment-methods-grid mpesa-exclusive-grid">
+                <label class="payment-method-card mpesa-card-btn active-method">
+                  <input type="radio" name="paymentMethod" value="mpesa" checked style="display: none;">
+                  <span class="mpesa-pill-icon"><i class="fa-solid fa-mobile-screen"></i> M-PESA</span>
+                  <span><strong>Lipa na M-PESA Express (STK Push)</strong></span>
+                  <i class="fa-solid fa-circle-check text-emerald ms-auto" style="color: #22c55e;"></i>
+                </label>
+              </div>
+
+              <!-- M-PESA Express STK Details Section -->
+              <div id="mpesaDetailsSection">
+                <div class="mpesa-info-card">
+                  <div class="mpesa-brand-header">
+                    <div class="mpesa-logo-badge">
+                      <i class="fa-solid fa-mobile-screen"></i> <strong>LIPA NA M-PESA EXPRESS</strong>
+                    </div>
+                    <span class="badge badge-mpesa-online"><i class="fa-solid fa-bolt"></i> STK PUSH LIVE</span>
+                  </div>
+
+                  <p class="mpesa-instructions">
+                    An automated <strong>Safaricom M-PESA STK Push</strong> prompt will be dispatched instantly to your phone. Unlock your device and enter your 4-digit secret M-PESA PIN when prompted.
+                  </p>
+
+                  <div class="mpesa-credentials-row">
+                    <div class="mpesa-cred-item">
+                      <span class="mpesa-cred-label">Business Paybill</span>
+                      <strong class="mpesa-cred-val">790795</strong>
+                    </div>
+                    <div class="mpesa-cred-item">
+                      <span class="mpesa-cred-label">Account No</span>
+                      <strong class="mpesa-cred-val">AURA-LUXE</strong>
+                    </div>
+                    <div class="mpesa-cred-item">
+                      <span class="mpesa-cred-label">Payee</span>
+                      <strong class="mpesa-cred-val">PayHero / AuraCommerce</strong>
+                    </div>
+                  </div>
+
+                  <div class="form-group" style="margin-top: 16px;">
+                    <label class="form-label" for="mpesaPhoneNumber">
+                      <i class="fa-solid fa-phone me-1 text-gold"></i> Safaricom M-PESA Mobile Number *
+                    </label>
+                    <div class="mpesa-phone-input-wrap">
+                      <span class="mpesa-prefix">+254</span>
+                      <input type="tel" id="mpesaPhoneNumber" class="form-input" placeholder="712345678" maxlength="12" value="712345678" required>
+                    </div>
+                    <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">
+                      Enter Safaricom mobile number (e.g. 0712345678 or 712345678)
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right: Order Items & Pricing Breakdown -->
+            <div>
+              <div class="checkout-summary-box">
+                <h4 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--gold-light);">Order Summary</h4>
+                
+                <div id="checkoutOrderItemsList" style="max-height: 240px; overflow-y: auto; margin-bottom: 16px;">
+                  <!-- Dynamically populated -->
+                </div>
+
+                <div class="cart-breakdown-row">
+                  <span>Subtotal:</span>
+                  <strong id="checkoutSubtotal">$0.00</strong>
+                </div>
+
+                <div id="checkoutDiscountRow" class="cart-breakdown-row" style="display: none; color: var(--accent-emerald);">
+                  <span>VIP Discount:</span>
+                  <strong id="checkoutDiscount">-$0.00</strong>
+                </div>
+
+                <div class="cart-breakdown-row">
+                  <span>Insured Courier:</span>
+                  <strong id="checkoutShipping">Complimentary</strong>
+                </div>
+
+                <div class="cart-breakdown-row">
+                  <span>Estimated Tax (8%):</span>
+                  <strong id="checkoutTax">$0.00</strong>
+                </div>
+
+                <div class="cart-total-row">
+                  <span>Total Amount:</span>
+                  <span id="checkoutGrandTotal" class="text-gold">$0.00</span>
+                </div>
+
+                <button type="submit" id="checkoutSubmitBtn" class="btn btn-primary btn-mpesa-checkout" style="width: 100%; padding: 14px; font-size: 1rem; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border-color: #22c55e;">
+                  <i class="fa-solid fa-mobile-screen-button me-2"></i>
+                  <span id="placeOrderBtnText">Send M-PESA STK Prompt</span>
+                </button>
+
+                <p style="font-size: 0.75rem; color: var(--text-subtle); text-align: center; margin-top: 14px;">
+                  <i class="fa-solid fa-shield-halved me-1"></i> 256-Bit SSL Encrypted End-to-End Security.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 6: Order Placed Confirmation & Receipt
+       ========================================================================== -->
+  <div id="orderConfirmedModal" class="modal-backdrop">
+    <div class="modal-window confirmed-receipt-window">
+      <div class="modal-body" style="padding: 34px;">
+        
+        <div class="confirmed-icon-box">
+          <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 8px;">Order Confirmed!</h2>
+        <p class="text-muted" style="font-size: 0.9rem;">
+          Your purchase has been recorded and submitted to our private courier dispatch.
+        </p>
+
+        <div class="receipt-details-card">
+          <div class="receipt-line">
+            <span>Order Reference:</span>
+            <strong id="confirmedOrderId" class="text-gold">#ORD-9428</strong>
+          </div>
+          <div class="receipt-line">
+            <span>Courier Tracking:</span>
+            <code id="confirmedTrackingNumber" style="color: var(--accent-blue);">AURA-EXP-849201</code>
+          </div>
+          <div class="receipt-line">
+            <span>Recipient:</span>
+            <span id="confirmedRecipient"></span>
+          </div>
+          <div class="receipt-line">
+            <span>Destination:</span>
+            <span id="confirmedAddress" class="text-muted" style="text-align: right; max-width: 260px;"></span>
+          </div>
+          <div class="receipt-line">
+            <span>Payment Method:</span>
+            <span id="confirmedPayment"></span>
+          </div>
+          <div class="receipt-line" style="border-top: 1px solid var(--bg-surface-border); margin-top: 8px; padding-top: 10px;">
+            <strong style="font-size: 1rem;">Total Paid:</strong>
+            <strong id="confirmedTotal" class="text-gold" style="font-size: 1.2rem;">$0.00</strong>
+          </div>
+
+          <div id="confirmedOrderItems" style="margin-top: 14px; font-size: 0.85rem; color: var(--text-muted);">
+            <!-- Items list -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <button class="btn btn-secondary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print Receipt
+          </button>
+          <button class="btn btn-primary" onclick="App.closeModal('orderConfirmedModal'); App.switchView('store');">
+            Continue Shopping
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 7: Customer Orders Tracking History
+       ========================================================================== -->
+  <div id="customerOrdersModal" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-clock-rotate-left text-gold"></i> Your Order History & Invoices</h3>
+        <button class="modal-close-btn" onclick="App.closeModal('customerOrdersModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="customerOrdersList">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="App.closeModal('customerOrdersModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 8: Live Safaricom & PayHero M-PESA STK Push Modal
+       ========================================================================== -->
+  <div id="mpesaStkPromptModal" class="modal-backdrop stk-backdrop">
+    <div class="stk-live-modal-frame">
+      <div class="stk-live-card">
+        
+        <!-- Header -->
+        <div class="stk-live-header">
+          <div class="stk-header-badges">
+            <span class="stk-badge-mpesa"><i class="fa-solid fa-mobile-screen me-1"></i> M-PESA EXPRESS</span>
+            <span class="stk-badge-live"><i class="fa-solid fa-bolt me-1"></i> PAYHERO LIVE</span>
+          </div>
+          <button type="button" class="stk-close-x" onclick="Cart.cancelMpesaStk()" title="Cancel STK Prompt">&times;</button>
+        </div>
+
+        <!-- Body -->
+        <div class="stk-live-body">
+          
+          <!-- Animated Radar Cellular Transmission Graphic -->
+          <div class="stk-radar-container">
+            <div class="stk-radar-pulse pulse-ring-1"></div>
+            <div class="stk-radar-pulse pulse-ring-2"></div>
+            <div class="stk-radar-pulse pulse-ring-3"></div>
+            <div class="stk-radar-icon">
+              <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+          </div>
+
+          <h3 id="stkModalHeading" class="stk-live-title">STK Push Dispatched</h3>
+          <p id="stkModalSubheading" class="stk-live-subtitle">
+            An automated prompt has been sent via Safaricom to your mobile phone:
+          </p>
+
+          <!-- Amount & Phone Details Banner -->
+          <div class="stk-summary-pill">
+            <div class="stk-summary-item">
+              <span class="stk-summary-label">Target Mobile</span>
+              <strong id="stkTargetPhone" class="stk-summary-val">+254 7XX XXX XXX</strong>
+            </div>
+            <div class="stk-summary-divider"></div>
+            <div class="stk-summary-item">
+              <span class="stk-summary-label">Amount Payable</span>
+              <strong id="stkTargetAmount" class="stk-summary-val text-gold">KSh 0.00</strong>
+            </div>
+            <div class="stk-summary-divider"></div>
+            <div class="stk-summary-item">
+              <span class="stk-summary-label">Paybill</span>
+              <strong class="stk-summary-val text-emerald">790795</strong>
+            </div>
+          </div>
+
+          <!-- Step Instructions -->
+          <div class="stk-instruction-box">
+            <div class="stk-step-row active">
+              <div class="stk-step-num"><i class="fa-solid fa-check"></i></div>
+              <div class="stk-step-text">Prompt dispatched via Safaricom GSM Network</div>
+            </div>
+            <div class="stk-step-row pending" id="stkStepHandset">
+              <div class="stk-step-num"><i class="fa-solid fa-spinner fa-spin"></i></div>
+              <div class="stk-step-text">Unlock phone & enter your <strong>4-digit secret PIN</strong></div>
+            </div>
+            <div class="stk-step-row" id="stkStepVerify">
+              <div class="stk-step-num"><i class="fa-solid fa-lock"></i></div>
+              <div class="stk-step-text">Awaiting Safaricom cryptographic confirmation</div>
+            </div>
+          </div>
+
+          <!-- Live Status Bar & Countdown -->
+          <div class="stk-status-indicator">
+            <div class="stk-pulse-dot"></div>
+            <span id="stkStatusMessage">Listening for payment confirmation...</span>
+            <span id="stkTimerBadge" class="stk-timer-pill">60s</span>
+          </div>
+
+          <!-- Dynamic PayHero Notice Box (Visible if service wallet float or account verification needed) -->
+          <div id="stkNoticeBox" class="stk-notice-card" style="display: none;">
+            <div class="stk-notice-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <div class="stk-notice-content">
+              <div id="stkNoticeTitle" class="stk-notice-heading">PayHero Account Notice</div>
+              <div id="stkNoticeDesc" class="stk-notice-body">PayHero service wallet requires float top-up to dispatch prompts.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="stk-live-footer">
+          <button type="button" class="btn btn-secondary stk-action-btn" onclick="Cart.cancelMpesaStk()">
+            <i class="fa-solid fa-xmark me-1"></i> Cancel
+          </button>
+          <button type="button" id="stkResendBtn" class="btn btn-primary stk-action-btn" onclick="Cart.resendMpesaStk()">
+            <i class="fa-solid fa-rotate-right me-1"></i> Resend STK Push
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 9: Merchant Live Product Camera Snapshot
+       ========================================================================== -->
+  <div id="cameraViewfinderModal" class="modal-backdrop camera-backdrop">
+    <div class="modal-window camera-window">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-solid fa-camera text-gold me-2"></i>
+          <span>Take Product Photo</span>
+        </h3>
+        <button class="modal-close-btn" onclick="Merchant.closeCameraModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding: 20px; text-align: center;">
+        
+        <!-- Live Viewfinder Container -->
+        <div id="cameraViewfinderWrap" class="camera-viewfinder-wrap">
+          <video id="cameraVideoFeed" autoplay playsinline muted class="camera-video-feed"></video>
+          <img id="cameraSnapshotPreview" alt="Snapshot Preview" class="camera-snapshot-preview" style="display: none;">
+          <canvas id="cameraCanvas" style="display: none;"></canvas>
+
+          <!-- Focus Target Crosshairs -->
+          <div id="cameraCrosshairs" class="camera-crosshairs">
+            <div class="crosshair-corner top-left"></div>
+            <div class="crosshair-corner top-right"></div>
+            <div class="crosshair-corner bottom-left"></div>
+            <div class="crosshair-corner bottom-right"></div>
+            <span class="crosshair-label"><i class="fa-solid fa-crop-simple me-1"></i> Position Product Here</span>
+          </div>
+
+          <!-- Camera Live Indicator -->
+          <div id="cameraLiveBadge" class="camera-live-badge">
+            <span class="camera-pulse-dot"></span> LIVE CAMERA
+          </div>
+        </div>
+
+        <div id="cameraErrorMessage" class="camera-error-box" style="display: none;">
+          <i class="fa-solid fa-triangle-exclamation me-1"></i>
+          <span id="cameraErrorText">Camera active or fallback ready.</span>
+        </div>
+
+        <!-- Controls: Live Shutter Mode -->
+        <div id="cameraLiveControls" class="camera-controls-bar">
+          <button type="button" class="btn btn-secondary" onclick="Merchant.switchCameraFacing()" title="Flip Camera Front/Back">
+            <i class="fa-solid fa-camera-rotate"></i> Flip
+          </button>
+          
+          <button type="button" class="shutter-capture-button" onclick="Merchant.takeSnapshot()" title="Take Photo">
+            <div class="shutter-inner-ring">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+          </button>
+
+          <button type="button" class="btn btn-secondary" onclick="Merchant.openGalleryPicker()" title="Choose a photo from Gallery or Files">
+            <i class="fa-solid fa-folder-open"></i> Gallery / Files
+          </button>
+        </div>
+
+        <!-- Controls: Review Snapshot Mode -->
+        <div id="cameraReviewControls" class="camera-review-bar" style="display: none;">
+          <button type="button" class="btn btn-secondary" onclick="Merchant.retakeSnapshot()">
+            <i class="fa-solid fa-rotate-left me-1"></i> Retake Photo
+          </button>
+          <button type="button" class="btn btn-primary" onclick="Merchant.saveAndApplySnapshot()">
+            <i class="fa-solid fa-check me-1"></i> Save & Use Photo
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 10: Freeform Product Image Crop
+       ========================================================================== -->
+  <div id="productImageCropModal" class="modal-backdrop">
+    <div class="modal-window crop-image-window">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-crop-simple text-gold"></i> Crop Product Image</h3>
+        <button type="button" class="modal-close-btn" onclick="Merchant.closeCropModal()">&times;</button>
+      </div>
+      <div class="modal-body crop-image-body">
+        <p class="crop-image-help">Drag across the image to select the area to keep. The crop is freeform.</p>
+        <canvas id="productCropCanvas" class="product-crop-canvas" aria-label="Drag to select the product image crop area"></canvas>
+        <div class="crop-image-actions">
+          <button type="button" class="btn btn-secondary" onclick="Merchant.resetCropSelection()">Reset Selection</button>
+          <div>
+            <button type="button" class="btn btn-secondary" onclick="Merchant.closeCropModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="Merchant.applyImageCrop()"><i class="fa-solid fa-check me-1"></i> Use Crop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Shopping Cart Slide-Over Drawer
+       ========================================================================== -->
+  <div id="cartDrawerBackdrop" class="cart-drawer-backdrop" onclick="Cart.closeDrawer()"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <i class="fa-solid fa-bag-shopping text-gold"></i>
+        <span>Shopping Bag</span>
+      </div>
+      <button class="modal-close-btn" onclick="Cart.closeDrawer()">&times;</button>
+    </div>
+
+    <div id="cartItemsList" class="cart-drawer-body">
+      <!-- Dynamically populated by Cart.renderCartDrawer() -->
+    </div>
+
+    <div id="cartDrawerFooter" class="cart-drawer-footer" style="display: none;">
+      
+      <!-- Promo Code Box -->
+      <div class="cart-coupon-box">
+        <input type="text" id="cartCouponInput" class="cart-coupon-input" placeholder="Promo code (e.g. AURA20)">
+        <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="Cart.applyCoupon()">Apply</button>
+      </div>
+
+      <div class="cart-breakdown-row">
+        <span>Subtotal:</span>
+        <strong id="cartSubtotalDisplay">$0.00</strong>
+      </div>
+
+      <div id="cartDiscountRow" class="cart-breakdown-row" style="display: none; color: var(--accent-emerald);">
+        <span>VIP Discount:</span>
+        <strong id="cartDiscountDisplay">-$0.00</strong>
+      </div>
+
+      <div class="cart-breakdown-row">
+        <span>Insured Courier:</span>
+        <strong id="cartShippingDisplay">Complimentary</strong>
+      </div>
+
+      <div class="cart-breakdown-row">
+        <span>Estimated Tax (8%):</span>
+        <strong id="cartTaxDisplay">$0.00</strong>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cartTotalDisplay" class="text-gold">$0.00</span>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="Cart.openCheckout()">
+        <i class="fa-solid fa-lock me-2"></i>
+        <span>Proceed to Checkout</span>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- JavaScript Modules in Dependency Order (with cache buster) -->
+  <script src="js/data.js?v=20261031_03"></script>
+  <script src="js/storage.js?v=20261201_06"></script>
+  <script src="js/google-auth.js?v=20261201_02"></script>
+  <script src="js/password-toggle.js?v=20261031_01"></script>
+  <script src="js/auth.js?v=20261201_07"></script>
+  <script src="js/store.js?v=20261201_01"></script>
+  <script src="js/cart.js?v=20261201_02"></script>
+  <script src="js/merchant.js?v=20261201_01"></script>
+  <script src="js/app.js?v=20261201_04"></script>
+</body>
+</html>
